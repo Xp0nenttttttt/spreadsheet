@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spreadsheet GD</title>
+  <meta name="description" content="Mon profil Geometry Dash : extreme demons, stats et matériel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="logo" href="#profil"><span class="logo-mark">◆</span> <span id="pseudo">Spreadsheet</span></a>
+      <nav id="tabs">
+        <a href="#profil" data-tab="profil">Profil</a>
+        <a href="#demons" data-tab="demons">Demons</a>
+        <a href="#stats" data-tab="stats">Stats</a>
+        <a href="#materiel" data-tab="materiel">Matériel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== PROFIL ===================== -->
+    <div class="page" data-page="profil">
+      <section class="profile">
+        <div class="avatar" id="avatar"></div>
+        <div class="profile-main">
+          <h1 id="p-name"></h1>
+          <div class="chips" id="p-chips"></div>
+          <p class="bio" id="p-bio"></p>
+          <div class="links" id="profil-links"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="cards" id="p-cards"></div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>En ce moment</h2></div>
+        <div id="current"></div>
+      </section>
+
+      <section class="grid2">
+        <div>
+          <div class="sec-head"><h2>Mon hardest</h2></div>
+          <div class="hardest" id="hardest"></div>
+        </div>
+        <div>
+          <div class="sec-head"><h2>Derniers beats</h2><a href="#demons" class="small">Tout voir →</a></div>
+          <div class="panel" id="recent"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>Objectifs</h2></div>
+        <div class="panel" id="goals"></div>
+      </section>
+    </div>
+
+    <!-- ===================== DEMONS ===================== -->
+    <div class="page" data-page="demons">
+      <section>
+        <div class="sec-head">
+          <div><h2>Mes demons</h2><p class="muted small" id="demons-count"></p></div>
+          <div class="filters">
+            <input id="search" type="search" placeholder="Chercher un niveau…">
+            <select id="tagfilter"><option value="">Tous les tags</option></select>
+          </div>
+        </div>
+        <p class="muted small">Indice d'attempts : 1,00 = normal pour moi · plus bas = battu vite · plus haut = galère. Clique sur une ligne pour les détails.</p>
+        <div class="panel table-wrap">
+          <table id="table">
+            <thead>
+              <tr>
+                <th data-k="nom">Niveau</th>
+                <th data-k="rang" class="num">Rang</th>
+                <th data-k="points" class="num">Points</th>
+                <th data-k="tier" class="num hide-sm">GDDL</th>
+                <th data-k="attempts" class="num">Attempts</th>
+                <th data-k="indice" class="num">Indice</th>
+                <th data-k="enjoy" class="num hide-sm">Enjoy</th>
+                <th data-k="date" class="num hide-sm">Date</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== STATS ===================== -->
+    <div class="page" data-page="stats">
+      <section>
+        <div class="sec-head"><h2>Stats</h2></div>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section>
+        <div class="sec-head"><h2>Progression</h2><p class="muted small">Points AREDL cumulés à chaque beat</p></div>
+        <div class="panel chart" id="chart"></div>
+      </section>
+      <section class="grid2">
+        <div class="panel">
+          <h3>Points forts et faibles par tag</h3>
+          <p class="muted small">Indice moyen sur les niveaux qui ont ce tag (au moins 3 niveaux). Vert = je suis bon dessus.</p>
+          <div id="tags"></div>
+        </div>
+        <div class="panel">
+          <h3>Surcotés / sous-cotés</h3>
+          <p class="muted small">Ma note ×10 comparée à l'enjoyment EDEL.</p>
+          <div id="rated"></div>
+        </div>
+        <div class="panel">
+          <h3>Répartition par tier GDDL</h3>
+          <div id="tiers"></div>
+        </div>
+        <div class="panel">
+          <h3>Plus grosses galères</h3>
+          <p class="muted small">Indice le plus élevé.</p>
+          <div id="galeres"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== MATÉRIEL ===================== -->
+    <div class="page" data-page="materiel">
+      <section>
+        <div class="sec-head"><h2>Matériel</h2><p class="muted small" id="setup-line"></p></div>
+        <div class="grid2">
+          <div class="panel"><h3>Claviers</h3><div id="claviers"></div></div>
+          <div class="panel"><h3>Écrans</h3><div id="ecrans"></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap muted small" id="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
