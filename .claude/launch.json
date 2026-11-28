@@ -4,7 +4,7 @@
     {
       "name": "spreadsheet",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "site"],
+      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "."],
       "port": 8766
     }
   ]
