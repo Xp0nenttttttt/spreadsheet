@@ -15,7 +15,7 @@ function ytId(url) {
 const thumb = (url) => (ytId(url) ? `https://i.ytimg.com/vi/${ytId(url)}/hqdefault.jpg` : null);
 
 // ---------- Onglets ----------
-const TABS = ["profil", "demons", "stats", "materiel"];
+const TABS = ["profil", "demons", "frise", "stats", "materiel", "outils"];
 function showTab() {
   const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "profil";
   document.querySelectorAll(".page").forEach((p) => (p.hidden = p.dataset.page !== t));
@@ -82,7 +82,7 @@ $("#current").innerHTML = EN_COURS.length
         <div class="current-info">
           <div class="label">En train de grind</div>
           <div class="name">${esc(p.nom)}</div>
-          <div class="meta">${p.rang ? `Top ${p.rang} AREDL` : ""}${has(p.points) ? ` · ${fmt(p.points, 1)} pts` : ""}${has(p.tier) ? ` · Tier GDDL ${fmt(p.tier)}` : ""}</div>
+          <div class="meta">${p.rang ? `Top ${p.rang} AREDL` : ""}${has(p.points) ? ` · ${typeof p.points === "number" ? fmt(p.points, 1) : esc(p.points)} pts` : ""}${has(p.tier) ? ` · Tier GDDL ${typeof p.tier === "number" ? fmt(p.tier) : esc(p.tier)}` : ""}</div>
           <div class="prog">
             <div class="head"><span>Meilleur % depuis 0</span><b>${best != null ? best + "%" : "?"}</b></div>
             <div class="track"><div class="fill" style="width:${best ?? 0}%"></div></div>
@@ -289,3 +289,143 @@ $("#claviers").innerHTML = gear(CLAVIERS, [["confort", "Confort"], ["perf", "Per
 $("#ecrans").innerHTML = gear(ECRANS, [["confort", "Confort"], ["perf", "Perf"], ["prixPerf", "Prix/perf"]], AVIS_ECRANS);
 
 $("#footer").textContent = `Données AREDL / GDDL / EDEL recopiées à la main · ${AREDL_TOTAL} niveaux sur l'AREDL · fait avec HTML, CSS et JS.`;
+
+// =====================================================================
+//  FRISE CHRONOLOGIQUE
+// =====================================================================
+const PALIERS_NB = [1, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 250, 300, 400, 500];
+const PALIERS_PTS = [100, 250, 500, 750, 1000, 1500, 2000, 3000, 5000];
+const PALIERS_TOP = [1000, 500, 250, 150, 100, 75, 50, 25, 10, 1];
+
+const chrono = demons.filter((d) => d.date).sort((a, b) => a.date.localeCompare(b.date));
+const events = [];
+const hardestSteps = [];
+{
+  let best = Infinity, pts = 0;
+  chrono.forEach((d, i) => {
+    const n = i + 1, badges = [];
+    let type = null;
+    const avant = best;
+    if (d.rang < best) {
+      type = "hardest";
+      hardestSteps.push(d);
+      PALIERS_TOP.forEach((t) => { if (d.rang <= t && best > t) badges.push(`Premier top ${t}`); });
+      best = d.rang;
+    }
+    if (PALIERS_NB.includes(n)) { badges.unshift(n === 1 ? "Premier extreme" : `${n}e extreme`); type = type || "palier"; }
+    const ptsAvant = pts;
+    pts += d.points || 0;
+    PALIERS_PTS.forEach((p) => { if (ptsAvant < p && pts >= p) { badges.push(`${p} points AREDL`); type = type || "palier"; } });
+    if (type) events.push({ date: d.date, type, d, n, avant: n === 1 ? null : avant, badges, pts });
+  });
+}
+(typeof EVENEMENTS !== "undefined" ? EVENEMENTS : []).forEach((e) => { if (e.date) events.push({ date: e.date, type: "perso", e }); });
+events.sort((a, b) => a.date.localeCompare(b.date));
+
+function eventHTML(ev) {
+  if (ev.type === "perso") {
+    const e = ev.e;
+    return `<li class="ev perso"><div class="ev-dot">${esc(e.emoji || "★")}</div><div class="ev-card">
+      <div class="ev-date">${dateFR(e.date)}</div><div class="ev-title">${esc(e.titre)}</div>
+      ${e.texte ? `<div class="muted small">${esc(e.texte)}</div>` : ""}</div></li>`;
+  }
+  const d = ev.d, isH = ev.type === "hardest";
+  const gain = isH && ev.avant ? `<span class="pill good">#${ev.avant} → #${d.rang}</span>` : "";
+  return `<li class="ev ${isH ? "hard" : "pal"}">
+    <div class="ev-dot">${isH ? "▲" : ev.n}</div>
+    <div class="ev-card">
+      <div class="ev-date">${dateFR(d.date)} · ${ev.n}e extreme</div>
+      <div class="ev-title">${esc(d.nom)} <span class="muted small">#${d.rang} · ${fmt(d.points, 1)} pts</span></div>
+      <div class="ev-badges">${isH ? `<span class="badge hard">Nouveau hardest</span>` : ""}${ev.badges.map((b) => `<span class="badge">${esc(b)}</span>`).join("")} ${gain}</div>
+      <div class="muted small">${fmt(d.attempts)} attempts · total ${fmt(ev.pts, 1)} pts</div>
+    </div></li>`;
+}
+
+function renderTimeline(filter) {
+  const list = events.filter((e) => filter === "all" || e.type === filter || (filter === "palier" && e.type === "perso"));
+  let html = list.map(eventHTML).join("");
+  if (filter !== "palier" && EN_COURS.length) {
+    const c = EN_COURS[0];
+    html += `<li class="ev now"><div class="ev-dot">…</div><div class="ev-card">
+      <div class="ev-date">En ce moment</div><div class="ev-title">${esc(c.nom)} ${c.rang ? `<span class="muted small">#${esc(c.rang)}</span>` : ""}</div>
+      <div class="muted small">${has(c.best) ? `Meilleur ${c.best}% · ` : ""}${has(c.attempts) ? fmt(c.attempts) + " attempts" : "En grind"}</div></div></li>`;
+  }
+  $("#timeline").innerHTML = html || `<li class="empty">Rien à afficher.</li>`;
+}
+document.querySelectorAll(".fbtn").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".fbtn").forEach((x) => x.classList.toggle("active", x === b));
+  renderTimeline(b.dataset.f);
+}));
+renderTimeline("all");
+
+// Graphique : rang du hardest dans le temps (échelle log, le haut = plus dur)
+function drawHardestChart() {
+  if (hardestSteps.length < 2) { $("#hardest-chart").innerHTML = `<div class="empty">Pas encore assez de hardests.</div>`; return; }
+  const W = 1000, H = 260, L = 56, R = 130, T = 20, B = 20;
+  const ts = (d) => new Date(d + "T00:00").getTime();
+  const t0 = ts(chrono[0].date), t1 = Math.max(ts(chrono[chrono.length - 1].date), Date.now());
+  const rMax = Math.max(...hardestSteps.map((d) => d.rang)), rMin = Math.min(...hardestSteps.map((d) => d.rang));
+  const lo = Math.log(Math.max(1, rMin * 0.6)), hi = Math.log(rMax * 1.15);
+  const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R);
+  const y = (r) => T + ((Math.log(r) - lo) / (hi - lo)) * (H - T - B);
+  const ticks = [1, 10, 25, 50, 100, 250, 500, 1000, 1500].filter((r) => Math.log(r) >= lo && Math.log(r) <= hi);
+  let path = "", grid = "", dots = "";
+  ticks.forEach((r) => (grid += `<line x1="${L}" x2="${W - R}" y1="${y(r)}" y2="${y(r)}"/><text x="${L - 8}" y="${y(r) + 4}" text-anchor="end">#${r}</text>`));
+  hardestSteps.forEach((d, i) => {
+    const X = x(ts(d.date)), Y = y(d.rang);
+    path += i === 0 ? `M${X},${Y}` : ` H${X} V${Y}`;
+    dots += `<circle class="dot" cx="${X}" cy="${Y}" r="5"><title>${esc(d.nom)} · #${d.rang} · ${dateFR(d.date)}</title></circle>`;
+  });
+  path += ` H${x(t1)}`;
+  const last = hardestSteps[hardestSteps.length - 1];
+  dots += `<text x="${x(t1) + 8}" y="${y(last.rang) + 4}" class="lbl">${esc(last.nom)} #${last.rang}</text>`;
+  $("#hardest-chart").innerHTML = `<p class="muted small" style="margin:0 0 6px">Rang de mon hardest dans le temps (plus haut = plus dur)</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rang du hardest dans le temps"><g class="grid">${grid}</g>
+    <path d="${path}" fill="none" stroke="#b46bff" stroke-width="3" stroke-linejoin="round"/>${dots}</svg>`;
+}
+drawHardestChart();
+
+// =====================================================================
+//  HUB (tuiles de l'accueil)
+// =====================================================================
+const lastHard = hardestSteps[hardestSteps.length - 1];
+const topKb = [...CLAVIERS].sort((a, b) => avg([b.confort, b.perf, b.software, b.prixPerf]) - avg([a.confort, a.perf, a.software, a.prixPerf]))[0];
+const tiles = [
+  ["demons", "▦", "Mes demons", `${demons.length} extremes`, "Tableau complet, tri, filtres par tag"],
+  ["frise", "▲", "Frise", `${hardestSteps.length} hardests`, lastHard ? `Dernier : ${lastHard.nom}` : ""],
+  ["stats", "◔", "Stats", `${fmt(totalPts, 1)} pts`, "Progression, tags forts, surcotés"],
+  ["materiel", "⌨", "Matériel", topKb ? topKb.nom : "Setup", `${CLAVIERS.length} claviers · ${ECRANS.length} écrans testés`],
+  ["outils", "⚙", "Outils", "Calculateurs", "Indice d'attempts, liens utiles"],
+];
+$("#hub").innerHTML = tiles.map(([t, ic, titre, big, sub]) => `
+  <a class="tile" href="#${t}"><span class="tile-ic">${ic}</span>
+    <span class="tile-t">${titre}</span><span class="tile-big">${esc(big)}</span><span class="tile-sub">${esc(sub)}</span></a>`).join("");
+
+// =====================================================================
+//  OUTILS
+// =====================================================================
+const brutOf = (att, rang) => att / Math.log(AREDL_TOTAL / rang + 1);
+function calc() {
+  const a = +$("#c-att").value, r = +$("#c-rang").value;
+  if (!a || !r) { $("#c-out").innerHTML = `<span class="muted small">Entre des attempts et un rang.</span>`; return; }
+  const i = brutOf(a, r) / moyBrut;
+  const pos = demons.filter((d) => d.indice < i).length + 1;
+  const verdict = i < 0.8 ? "Battu vite pour sa difficulté" : i <= 1.25 ? "Dans ma moyenne" : "Une vraie galère";
+  $("#c-out").innerHTML = `<span class="pill ${indClass(i)} big">${fmt(i, 2)}</span>
+    <span class="small">${verdict} · serait ${pos}e sur ${demons.length + 1} (du plus rapide au plus long)</span>`;
+}
+function pred() {
+  const r = +$("#c-target").value;
+  if (!r) { $("#c-pred").innerHTML = `<span class="muted small">Entre un rang AREDL.</span>`; return; }
+  const att = moyBrut * Math.log(AREDL_TOTAL / r + 1);
+  const arr = (v) => fmt(Math.round(v / 100) * 100);
+  $("#c-pred").innerHTML = `<span class="big-num">≈ ${arr(att)}</span> <span class="small muted">attempts (entre ${arr(att * 0.6)} et ${arr(att * 1.5)} selon le niveau)</span>`;
+}
+["#c-att", "#c-rang"].forEach((s) => $(s).addEventListener("input", calc));
+$("#c-target").addEventListener("input", pred);
+calc(); pred();
+
+$("#liens").innerHTML = [
+  ...(PROFIL.youtube ? [{ nom: "Ma chaîne YouTube", url: PROFIL.youtube, desc: "Mes completions et vidéos" }] : []),
+  ...(typeof LIENS !== "undefined" ? LIENS : []),
+].map((l) => `<a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="tile-t">${esc(l.nom)} ↗</span><span class="tile-sub">${esc(l.desc || "")}</span></a>`).join("");

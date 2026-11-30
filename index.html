@@ -14,10 +14,12 @@
     <div class="wrap top-inner">
       <a class="logo" href="#profil"><span class="logo-mark">◆</span> <span id="pseudo">Spreadsheet</span></a>
       <nav id="tabs">
-        <a href="#profil" data-tab="profil">Profil</a>
+        <a href="#profil" data-tab="profil">Accueil</a>
         <a href="#demons" data-tab="demons">Demons</a>
+        <a href="#frise" data-tab="frise">Frise</a>
         <a href="#stats" data-tab="stats">Stats</a>
         <a href="#materiel" data-tab="materiel">Matériel</a>
+        <a href="#outils" data-tab="outils">Outils</a>
       </nav>
     </div>
   </header>
@@ -38,6 +40,10 @@
 
       <section>
         <div class="cards" id="p-cards"></div>
+      </section>
+
+      <section>
+        <div class="hub" id="hub"></div>
       </section>
 
       <section>
@@ -93,6 +99,24 @@
       </section>
     </div>
 
+    <!-- ===================== FRISE ===================== -->
+    <div class="page" data-page="frise">
+      <section>
+        <div class="sec-head">
+          <div><h2>Frise chronologique</h2><p class="muted small">Mes nouveaux hardests et mes paliers d'extreme demons</p></div>
+          <div class="filters" id="frise-filters">
+            <button class="fbtn active" data-f="all">Tout</button>
+            <button class="fbtn" data-f="hardest">Hardests</button>
+            <button class="fbtn" data-f="palier">Paliers</button>
+          </div>
+        </div>
+        <div class="panel chart" id="hardest-chart"></div>
+      </section>
+      <section>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+    </div>
+
     <!-- ===================== STATS ===================== -->
     <div class="page" data-page="stats">
       <section>
@@ -134,6 +158,36 @@
           <div class="panel"><h3>Claviers</h3><div id="claviers"></div></div>
           <div class="panel"><h3>Écrans</h3><div id="ecrans"></div></div>
         </div>
+      </section>
+    </div>
+
+    <!-- ===================== OUTILS ===================== -->
+    <div class="page" data-page="outils">
+      <section>
+        <div class="sec-head"><h2>Outils</h2></div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Calculateur d'indice d'attempts</h3>
+            <p class="muted small">Combien d'attempts « vaut » un niveau comparé à mes demons ?</p>
+            <div class="calc">
+              <label>Attempts <input id="c-att" type="number" min="1" placeholder="ex 15000"></label>
+              <label>Rang AREDL <input id="c-rang" type="number" min="1" placeholder="ex 300"></label>
+            </div>
+            <div id="c-out" class="calc-out"></div>
+          </div>
+          <div class="panel">
+            <h3>Pour mon prochain hardest</h3>
+            <p class="muted small">Attempts prévus pour un rang donné, si je garde mon indice moyen (1,00).</p>
+            <div class="calc">
+              <label>Rang visé <input id="c-target" type="number" min="1" placeholder="ex 150"></label>
+            </div>
+            <div id="c-pred" class="calc-out"></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="sec-head"><h2>Liens utiles</h2></div>
+        <div class="hub" id="liens"></div>
       </section>
     </div>
   </main>

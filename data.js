@@ -99,6 +99,26 @@ const OBJECTIFS = [{ nom: "Avoir un list", rang: "???", note: "et je suis bien p
 ];
 
 // ---------------------------------------------------------------------
+//  FRISE : événements perso à ajouter à la frise chronologique
+//  (les nouveaux hardests et les paliers d'extremes sont calculés tout seuls)
+//  date : AAAA-MM-JJ · emoji : optionnel
+// ---------------------------------------------------------------------
+const EVENEMENTS = [
+  // { date: "2025-01-15", emoji: "🎮", titre: "Premier insane demon", texte: "Le début de tout" },
+  // { date: "2026-03-01", emoji: "⌨️", titre: "Passage au Wooting 80HE", texte: "" },
+];
+
+// ---------------------------------------------------------------------
+//  LIENS UTILES (affichés dans l'onglet Outils)
+// ---------------------------------------------------------------------
+const LIENS = [
+  { nom: "AREDL", url: "https://aredl.net", desc: "All Rated Extreme Demons List" },
+  { nom: "GDDL", url: "https://gdladder.com", desc: "Geometry Dash Demon Ladder (tiers)" },
+  { nom: "Pointercrate", url: "https://pointercrate.com", desc: "La Demonlist officielle" },
+  { nom: "GDBrowser", url: "https://gdbrowser.com", desc: "Chercher un niveau ou un profil" },
+];
+
+// ---------------------------------------------------------------------
 //  MATÉRIEL
 // ---------------------------------------------------------------------
 const CLAVIERS = [
