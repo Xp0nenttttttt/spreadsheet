@@ -14,7 +14,7 @@ const PROFIL = {
   bio: "",                 // une ou deux phrases sur toi
   idJoueurGD: "",          // ton Player ID GD
   youtube: "https://www.youtube.com/@Spleen_w",             // lien de ta chaîne
-  twitch: "",
+  twitch: "https://www.twitch.tv/spleenettew",
   discord: "Spleen_w",             // ton pseudo Discord
   stats: { stars: null, moons: null, userCoins: null, secretCoins: null, demons: null },
   setupActuel: "Wooting 80HE · Minifire MFG25XIPRO",
@@ -86,7 +86,7 @@ const DEMONS = [
 //  best = meilleur % depuis 0, runs = meilleures runs depuis un start pos
 // ---------------------------------------------------------------------
 const EN_COURS = [
-  { nom: "Secret", rang: "???", points: "??", tier: "??", best: null, runs: "40-80 a peu pres", attempts: 14000, debut: "", video: "",
+  { nom: "Oblivion", rang: "125", points: "??", tier: "??", best: "24%", runs: "43-100", attempts: 30000, debut: "", video: "",
     tags: ["Overall"] },
   // { nom: "Nom du niveau", rang: 150, best: 42, runs: "30-100, 55-100", attempts: 20000 },
 ];
@@ -94,7 +94,7 @@ const EN_COURS = [
 // ---------------------------------------------------------------------
 //  OBJECTIFS
 // ---------------------------------------------------------------------
-const OBJECTIFS = [{ nom: "Avoir un list", rang: "???", note: "et je suis bien partie pour" }
+const OBJECTIFS = [{ nom: "Etre top 1 france", rang: "1", note: "" }
   // { nom: "Prochain hardest", rang: 120, note: "pourquoi celui-là" },
 ];
 
@@ -118,6 +118,9 @@ const EVENEMENTS = [
 //  date  : AAAA-MM-JJ (optionnel) · notes : petit texte (optionnel)
 // ---------------------------------------------------------------------
 const MINIAS = [
+  { titre: "Cognition", pour: "Spleen_w", image: "minias/cog.png", video: "https://youtu.be/gBZMadeCTBw?si=bczzNqnO_Jfg3dgv", date: "2026-09-10", notes: "" },
+  { titre: "Climax", pour: "Personne", image: "minias/climax.png", video: "", date: "2026-09-07", notes: "pour mentrainer" },
+  { titre: "Ordinary", pour: "VFeesty", image: "minias/ordinary.png", video: "https://youtu.be/mgmIphUyzbc?si=AEYVTAm_d75qV_8W", date: "2026-05-08", notes: "" },
   // { titre: "Beat de Cognition", pour: "Spleen_w", image: "minias/cognition.png", video: "https://youtu.be/XXXXXXXXXXX", date: "2026-10-12", notes: "" },
 ];
 
