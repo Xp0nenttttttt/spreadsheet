@@ -1,0 +1,10 @@
+/* Onglet Minias */
+.minia-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
+.minia-card{border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03);display:flex;flex-direction:column}
+.minia-img{aspect-ratio:16/9;background:rgba(255,255,255,.05);overflow:hidden}
+.minia-img a,.minia-img img{display:block;width:100%;height:100%}
+.minia-img img{object-fit:cover;transition:transform .2s}
+.minia-img a:hover img{transform:scale(1.04)}
+.minia-ph{height:100%;display:grid;place-items:center;opacity:.5;font-size:.85rem}
+.minia-body{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.minia-title{font-weight:600}

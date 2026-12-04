@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="minia.css">
 </head>
 <body>
   <header class="top">
@@ -17,6 +18,7 @@
         <a href="#profil" data-tab="profil">Accueil</a>
         <a href="#demons" data-tab="demons">Demons</a>
         <a href="#frise" data-tab="frise">Frise</a>
+        <a href="#minia" data-tab="minia">Minias</a>
         <a href="#stats" data-tab="stats">Stats</a>
         <a href="#materiel" data-tab="materiel">Matériel</a>
         <a href="#outils" data-tab="outils">Outils</a>
@@ -114,6 +116,19 @@
       </section>
       <section>
         <ol class="timeline" id="timeline"></ol>
+      </section>
+    </div>
+
+    <!-- ===================== MINIAS ===================== -->
+    <div class="page" data-page="minia">
+      <section>
+        <div class="sec-head">
+          <div><h2>Mes miniatures</h2><p class="muted small" id="minia-count"></p></div>
+          <div class="filters">
+            <select id="minia-filter"><option value="">Tous les clients</option></select>
+          </div>
+        </div>
+        <div class="minia-grid" id="minia-grid"></div>
       </section>
     </div>
 

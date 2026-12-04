@@ -15,7 +15,7 @@ function ytId(url) {
 const thumb = (url) => (ytId(url) ? `https://i.ytimg.com/vi/${ytId(url)}/hqdefault.jpg` : null);
 
 // ---------- Onglets ----------
-const TABS = ["profil", "demons", "frise", "stats", "materiel", "outils"];
+const TABS = ["profil", "demons", "frise", "minia", "stats", "materiel", "outils"];
 function showTab() {
   const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "profil";
   document.querySelectorAll(".page").forEach((p) => (p.hidden = p.dataset.page !== t));
@@ -386,6 +386,39 @@ function drawHardestChart() {
 drawHardestChart();
 
 // =====================================================================
+//  MINIAS
+// =====================================================================
+const MINIAS_LIST = (typeof MINIAS !== "undefined" ? MINIAS : []);
+function renderMinias() {
+  const f = $("#minia-filter").value;
+  const list = MINIAS_LIST
+    .filter((m) => !f || m.pour === f)
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  $("#minia-count").textContent = `${MINIAS_LIST.length} minia${MINIAS_LIST.length > 1 ? "s" : ""}`;
+  $("#minia-grid").innerHTML = list.length
+    ? list.map((m) => {
+        const src = has(m.image) ? m.image : thumb(m.video);
+        const img = src ? `<img src="${esc(src)}" alt="Minia : ${esc(m.titre)}" loading="lazy">` : `<div class="minia-ph">Pas d'image</div>`;
+        const visual = has(m.video) ? `<a href="${esc(m.video)}" target="_blank" rel="noopener">${img}</a>` : img;
+        return `<article class="minia-card">
+          <div class="minia-img">${visual}</div>
+          <div class="minia-body">
+            <div class="minia-title">${esc(m.titre)}</div>
+            <div class="small">Pour <b>${esc(m.pour || "?")}</b>${has(m.date) ? ` <span class="muted">· ${dateFR(m.date)}</span>` : ""}</div>
+            ${has(m.notes) ? `<div class="muted small">${esc(m.notes)}</div>` : ""}
+            ${has(m.video) ? `<a class="small" href="${esc(m.video)}" target="_blank" rel="noopener">Voir la vidéo ↗</a>` : ""}
+          </div></article>`;
+      }).join("")
+    : `<div class="empty">Aucune minia pour l'instant. Ajoute-les dans <code>MINIAS</code> (data.js).</div>`;
+}
+{
+  const clients = [...new Set(MINIAS_LIST.map((m) => m.pour).filter(has))].sort();
+  $("#minia-filter").innerHTML = `<option value="">Tous les clients</option>` + clients.map((c) => `<option>${esc(c)}</option>`).join("");
+  $("#minia-filter").addEventListener("change", renderMinias);
+  renderMinias();
+}
+
+// =====================================================================
 //  HUB (tuiles de l'accueil)
 // =====================================================================
 const lastHard = hardestSteps[hardestSteps.length - 1];
@@ -393,6 +426,7 @@ const topKb = [...CLAVIERS].sort((a, b) => avg([b.confort, b.perf, b.software, b
 const tiles = [
   ["demons", "▦", "Mes demons", `${demons.length} extremes`, "Tableau complet, tri, filtres par tag"],
   ["frise", "▲", "Frise", `${hardestSteps.length} hardests`, lastHard ? `Dernier : ${lastHard.nom}` : ""],
+  ["minia", "▣", "Minias", `${(typeof MINIAS !== "undefined" ? MINIAS.length : 0)} minias`, "Mes miniatures et les vidéos liées"],
   ["stats", "◔", "Stats", `${fmt(totalPts, 1)} pts`, "Progression, tags forts, surcotés"],
   ["materiel", "⌨", "Matériel", topKb ? topKb.nom : "Setup", `${CLAVIERS.length} claviers · ${ECRANS.length} écrans testés`],
   ["outils", "⚙", "Outils", "Calculateurs", "Indice d'attempts, liens utiles"],

@@ -109,6 +109,19 @@ const EVENEMENTS = [
 ];
 
 // ---------------------------------------------------------------------
+//  MES MINIAS (onglet Minias)
+//  titre : nom de la minia / de la vidéo
+//  pour  : pour qui tu l'as faite (pseudo du youtubeur)
+//  image : ta minia, ex "minias/ma-minia.png" (mets le fichier dans le dossier site/minias)
+//          si tu laisses "", la miniature YouTube de la vidéo est utilisée à la place
+//  video : lien YouTube de la vidéo liée
+//  date  : AAAA-MM-JJ (optionnel) · notes : petit texte (optionnel)
+// ---------------------------------------------------------------------
+const MINIAS = [
+  // { titre: "Beat de Cognition", pour: "Spleen_w", image: "minias/cognition.png", video: "https://youtu.be/XXXXXXXXXXX", date: "2026-10-12", notes: "" },
+];
+
+// ---------------------------------------------------------------------
 //  LIENS UTILES (affichés dans l'onglet Outils)
 // ---------------------------------------------------------------------
 const LIENS = [
